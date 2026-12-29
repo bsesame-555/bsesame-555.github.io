@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>英検3級 リスニング練習</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --ink:#1d2433; --sub:#5b6478; --line:#dde1ea;
+    --main:#2f6fde; --main-d:#1f55b3; --ok:#1d8a4e; --ng:#c8382f; --warn:#b26a00; --soft:#eef3fd;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    font-size:18px;line-height:1.6}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 16px 60px}
+  h1{font-size:1.5rem;margin:8px 0 4px}
+  h2{font-size:1.2rem;margin:0 0 10px}
+  .sub{color:var(--sub);font-size:.95rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+  button{font:inherit;cursor:pointer;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:12px 16px}
+  button:focus-visible{outline:3px solid #9bbcf5;outline-offset:2px}
+  button.big{display:block;width:100%;text-align:left;padding:16px 18px;margin:10px 0;font-size:1.1rem}
+  button.big small{display:block;color:var(--sub);font-size:.9rem;font-weight:normal}
+  button.primary{background:var(--main);border-color:var(--main);color:#fff;font-weight:bold}
+  button.primary small{color:#dfe8fb}
+  button.primary:hover{background:var(--main-d)}
+  button:disabled{opacity:.45;cursor:default}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row > *{flex:1 1 auto}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{flex:1 1 0;min-width:90px;padding:10px}
+  .seg button.on{background:var(--soft);border-color:var(--main);color:var(--main-d);font-weight:bold}
+  .hidden{display:none !important}
+  .warn{background:#fff6e5;border:2px solid #f0c36d;border-radius:14px;padding:14px 16px}
+  .warn h3{margin:0 0 6px;font-size:1.05rem;color:var(--warn)}
+  .warn ol{margin:6px 0 0 1.2em;padding:0}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .tag{display:inline-block;background:var(--soft);color:var(--main-d);border-radius:999px;padding:2px 12px;font-size:.9rem;font-weight:bold}
+  .qno{font-size:2rem;font-weight:bold;margin:4px 0}
+  .pic{font-size:4.2rem;line-height:1.2;text-align:center;background:#fbfcff;border:2px dashed var(--line);border-radius:16px;padding:14px 8px;margin:10px 0;letter-spacing:.15em}
+  .state{font-size:1.05rem;color:var(--sub);min-height:1.6em;margin:6px 0}
+  .bar{height:14px;background:#e6e9f0;border-radius:999px;overflow:hidden;margin:6px 0 12px}
+  .bar > div{height:100%;width:0;background:var(--main);transition:width .2s linear}
+  .choices{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:640px){ .choices.four{grid-template-columns:1fr 1fr} }
+  .choice{display:flex;gap:12px;align-items:center;text-align:left;font-size:1.1rem;padding:14px 16px;min-height:62px}
+  .choice .n{flex:0 0 40px;height:40px;border-radius:50%;background:var(--soft);color:var(--main-d);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.2rem}
+  .choice.sel{border-color:var(--main);background:var(--soft)}
+  .choice.right{border-color:var(--ok);background:#e9f7ef}
+  .choice.wrong{border-color:var(--ng);background:#fdecea}
+  .threebtn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .threebtn .choice{justify-content:center;font-size:1.6rem;min-height:80px}
+  .threebtn .choice .n{display:none}
+  .result-big{font-size:2.4rem;font-weight:bold;text-align:center;margin:6px 0}
+  .ok{color:var(--ok)} .ng{color:var(--ng)}
+  .script{background:#fafbfe;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+  .script p{margin:4px 0}
+  .script .ja{color:var(--sub);font-size:.92rem}
+  .script .who{display:inline-block;min-width:1.6em;font-weight:bold;color:var(--main-d)}
+  table{width:100%;border-collapse:collapse;font-size:.98rem}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+  .list-item{border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+  .list-item > button{width:100%;border:0;border-radius:0;text-align:left;display:flex;gap:10px;align-items:center}
+  .list-item .detail{padding:0 14px 12px}
+  .mark{font-weight:bold;width:1.6em;text-align:center}
+  .hint{font-size:.9rem;color:var(--sub)}
+  .footer{margin-top:30px;font-size:.85rem;color:var(--sub)}
+  .plan-row{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 2px}
+  .plan-row .d{flex:0 0 5.2em;font-weight:bold}
+  .plan-row .t{flex:1 1 auto;font-size:.95rem}
+  .plan-row .b{flex:0 0 auto}
+  .plan-row .b button{padding:6px 10px;font-size:.9rem;border-radius:10px}
+  .plan-row.rest{background:#f3f4f7;color:var(--sub)}
+  .plan-row.today{background:var(--soft)}
+  .plan-row.sun .d{color:var(--ng)} .plan-row.sat .d{color:var(--main-d)}
+  .todo{display:flex;gap:10px;align-items:center;margin:8px 0}
+  .todo .chk{flex:0 0 1.6em;font-size:1.2rem;text-align:center}
+  .todo .lb{flex:1 1 auto}
+  .count{font-size:1.25rem;font-weight:bold}
+  .count b{font-size:2rem;color:var(--main-d)}
+  details summary{cursor:pointer;font-weight:bold;padding:6px 0}
+  kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:.85rem;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ ホーム ============ -->
+<section id="home">
+  <h1>英検3級 リスニング練習</h1>
+  <div class="sub">本番と同じ3部・30問の形です。英語はこの機械の声で読み上げます。</div>
+
+  <div id="voiceWarn" class="warn hidden" style="margin-top:14px"></div>
+
+  <div class="card" id="planCard">
+    <div class="count" id="planTitle"></div>
+    <div id="todayBox" style="margin-top:8px"></div>
+    <details id="planDetails" style="margin-top:10px">
+      <summary>1月24日までの計画を見る・休みを入れる</summary>
+      <div class="hint" style="margin:4px 0 8px">休みたい日は「休みにする」を押してください。のこりの日に練習が自動でふり分け直されます。練習をとばした日があっても、次の日からふり分け直します。</div>
+      <div id="planList"></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>はじめに音を確かめよう</h2>
+    <div class="row">
+      <button id="btnTest" class="primary">🔊 英語の声を聞いてみる</button>
+    </div>
+    <div id="voiceInfo" class="hint" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h2>練習をえらぶ</h2>
+    <div class="row" style="margin-bottom:4px">
+      <label for="setSel" style="flex:0 0 auto">問題：</label>
+      <select id="setSel" style="font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line);flex:1 1 auto"></select>
+    </div>
+    <button class="big primary" data-start="all">本番と同じように30問通す<small>答え合わせは最後にまとめて。約20分。</small></button>
+    <button class="big" data-start="p1">第1部だけ（10問）<small>会話の最後に合う返事を、読まれた3つから選ぶ。1問ずつ答え合わせ。</small></button>
+    <button class="big" data-start="p2">第2部だけ（10問）<small>会話と質問を聞いて、4つから選ぶ。1問ずつ答え合わせ。</small></button>
+    <button class="big" data-start="p3">第3部だけ（10問）<small>短い英文と質問を聞いて、4つから選ぶ。1問ずつ答え合わせ。</small></button>
+    <button class="big" data-start="wrong" id="btnWrong">まちがえた問題をもう一度<small id="wrongCount"></small></button>
+  </div>
+
+  <div class="card">
+    <h2>せってい</h2>
+    <div style="margin:6px 0 4px">読む速さ</div>
+    <div class="seg" id="segRate">
+      <button data-v="0.75">ゆっくり</button>
+      <button data-v="0.9">ふつう</button>
+      <button data-v="1.0">本番に近い</button>
+    </div>
+    <div style="margin:14px 0 4px">答える時間（本番は10秒）</div>
+    <div class="seg" id="segWait">
+      <button data-v="10">10秒</button>
+      <button data-v="15">15秒</button>
+      <button data-v="20">20秒</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>これまでの記録</h2>
+    <div id="historyBox" class="hint">まだ記録はありません。</div>
+    <div class="row" style="margin-top:10px">
+      <button id="btnClear" style="flex:0 0 auto">記録を消す</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>本番の形（日本英語検定協会の公式サイトで確認）</h2>
+    <table>
+      <tr><th>部</th><th>内容</th><th>選択肢</th><th>読まれる回数</th></tr>
+      <tr><td>第1部<br>No.1〜10</td><td>絵を見ながら会話を聞き、最後の言葉に合う返事を選ぶ</td><td>3つ（読み上げだけ。問題用紙にはない）</td><td>1回</td></tr>
+      <tr><td>第2部<br>No.11〜20</td><td>会話と質問を聞き、答えを選ぶ</td><td>4つ（問題用紙に書いてある）</td><td>2回</td></tr>
+      <tr><td>第3部<br>No.21〜30</td><td>短い英文と質問を聞き、答えを選ぶ</td><td>4つ（問題用紙に書いてある）</td><td>2回</td></tr>
+    </table>
+    <p class="hint">答える時間は1問10秒です。この練習の問題は、本番の形に合わせて新しく作ったもので、本物の過去問ではありません。第1部の絵は、ここでは絵文字で代わりにしています。</p>
+  </div>
+
+  <div class="footer">記録はこの機械（ブラウザ）の中にだけ保存されます。どこにも送りません。名前などを入れる所もありません。</div>
+</section>
+
+<!-- ============ 問題 ============ -->
+<section id="play" class="hidden">
+  <div class="topbar">
+    <span class="tag" id="partTag">第1部</span>
+    <button id="btnQuit" style="flex:0 0 auto;padding:8px 14px">やめる</button>
+  </div>
+
+  <div id="intro" class="card hidden">
+    <h2 id="introTitle"></h2>
+    <div id="introText"></div>
+    <div class="row" style="margin-top:14px"><button id="btnIntroGo" class="primary">はじめる</button></div>
+  </div>
+
+  <div id="qbox" class="card hidden">
+    <div class="qno" id="qno">No. 1</div>
+    <div class="pic hidden" id="pic"></div>
+    <div class="state" id="state"></div>
+    <div class="bar"><div id="barIn"></div></div>
+    <div id="choices"></div>
+    <div class="hint" id="keyHint" style="margin-top:10px">キーボードの <kbd>1</kbd>〜<kbd>4</kbd> でも答えられます。</div>
+  </div>
+
+  <div id="feedback" class="card hidden">
+    <div class="result-big" id="fbMark"></div>
+    <div id="fbAnswer" style="text-align:center;margin-bottom:6px"></div>
+    <div id="fbScript"></div>
+    <div class="row" style="margin-top:10px">
+      <button id="btnReplay">🔊 もう一度聞く</button>
+      <button id="btnNext" class="primary">次へ ▶</button>
+    </div>
+    <div class="hint" style="margin-top:8px"><kbd>Enter</kbd> で次へ進めます。</div>
+  </div>
+</section>
+
+<!-- ============ 結果 ============ -->
+<section id="result" class="hidden">
+  <h1>結果</h1>
+  <div class="card">
+    <div class="result-big" id="resScore"></div>
+    <div id="resParts" style="text-align:center"></div>
+  </div>
+  <div class="card">
+    <h2>1問ずつ見る</h2>
+    <div class="hint">押すと英文と日本語の意味が出ます。</div>
+    <div id="resList"></div>
+  </div>
+  <div class="row">
+    <button id="btnResWrong" class="primary">まちがえた問題をもう一度</button>
+    <button id="btnResHome">はじめの画面へ</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* =====================================================================
+   問題データ
+   - 回を足すときは SETS に { id, title, items:[...] } を1つ足す。
+   - id は回ごとにちがう文字にする（まちがえた問題の記録に使う）。
+   - 話し手 who: "A"=男の人, "B"=女の人, "N"=質問を読む人
+   - answer は 1 から数えた正解の番号
+   ===================================================================== */
+const SETS = [
+{
+  id: "s1",
+  title: "第1回",
+  items: [
+  // ---------- 第1部（3択・読み上げのみ・1回） ----------
+  { id:"s1-01", part:1, pic:"📚🏫👩‍🦰👨",
+    lines:[["B","Excuse me. I'm looking for a book about space.","すみません。宇宙についての本を探しています。"],
+           ["A","They're on the second floor.","2階にありますよ。"],
+           ["B","Can I borrow three books at once?","一度に3冊借りられますか。"]],
+    choices:[["Yes, for two weeks.","はい、2週間借りられます。"],["It's about the moon.","月についての本です。"],["On the first floor.","1階です。"]],
+    answer:1, responder:"A" },
+  { id:"s1-02", part:1, pic:"🎂🥚👦👩",
+    lines:[["A","Mom, what are you making?","お母さん、何を作っているの？"],
+           ["B","A cake for Grandpa's birthday.","おじいちゃんの誕生日のケーキよ。"],
+           ["A","Can I help you?","手伝おうか？"]],
+    choices:[["He is seventy years old.","おじいちゃんは70歳よ。"],["I bought it yesterday.","きのう買ったの。"],["Sure. Please get the eggs.","ええ。卵を取ってちょうだい。"]],
+    answer:3, responder:"B" },
+  { id:"s1-03", part:1, pic:"☔🚌👧👦",
+    lines:[["B","It's raining hard.","雨が強く降っているね。"],
+           ["A","Yeah. I forgot my umbrella.","うん。かさを忘れちゃった。"],
+           ["B","Do you want to use mine?","私のを使う？"]],
+    choices:[["It's on the table.","テーブルの上にあるよ。"],["Thanks, that's kind of you.","ありがとう、親切だね。"],["I like sunny days.","晴れの日が好きなんだ。"]],
+    answer:2, responder:"A" },
+  { id:"s1-04", part:1, pic:"⚽🥅👧👦",
+    lines:[["A","Nice game, Emma!","いい試合だったね、エマ！"],
+           ["B","Thanks. Our team won.","ありがとう。私たちのチームが勝ったの。"],
+           ["A","How many goals did you score?","何点決めたの？"]],
+    choices:[["Next Saturday.","次の土曜日。"],["I scored two.","2点決めたよ。"],["By bike.","自転車で。"]],
+    answer:2, responder:"B" },
+  { id:"s1-05", part:1, pic:"🏪🥤👩‍💼👦",
+    lines:[["B","Hello. Can I help you?","いらっしゃいませ。ご用件は？"],
+           ["A","Yes. I'd like an orange juice.","はい。オレンジジュースをください。"],
+           ["B","Small or large?","小さいのと大きいの、どちらにしますか。"]],
+    choices:[["For here, please.","ここで飲みます。"],["A large one, please.","大きいのをください。"],["It's too sweet.","甘すぎます。"]],
+    answer:2, responder:"A" },
+  { id:"s1-06", part:1, pic:"📞🏠👦👩",
+    lines:[["A","Hello, this is Ken. Is Lucy there?","もしもし、ケンです。ルーシーはいますか。"],
+           ["B","Sorry, she's out now.","ごめんなさい、今出かけているの。"],
+           ["A","When will she be back?","いつ帰ってきますか。"]],
+    choices:[["Around six.","6時ごろよ。"],["She's my sister.","あの子は私の妹よ。"],["At the station.","駅で。"]],
+    answer:1, responder:"B" },
+  { id:"s1-07", part:1, pic:"🎹🎵👧👦",
+    lines:[["B","You play the piano well, David.","ピアノが上手ね、デイビッド。"],
+           ["A","Thanks. I practice every day.","ありがとう。毎日練習しているんだ。"],
+           ["B","How long have you played it?","どのくらいピアノをひいているの？"]],
+    choices:[["Twice a week.","週に2回。"],["In the music room.","音楽室で。"],["For five years.","5年間だよ。"]],
+    answer:3, responder:"A" },
+  { id:"s1-08", part:1, pic:"🗺️🏦📮👨👩",
+    lines:[["A","Excuse me. Where's the post office?","すみません。郵便局はどこですか。"],
+           ["B","Go straight and turn left at the bank.","まっすぐ行って、銀行のところを左に曲がってください。"],
+           ["A","Is it far from here?","ここから遠いですか。"]],
+    choices:[["No, it's about five minutes.","いいえ、5分くらいです。"],["Yes, I sent a letter.","はい、手紙を送りました。"],["It opens at nine.","9時に開きます。"]],
+    answer:1, responder:"B" },
+  { id:"s1-09", part:1, pic:"🍝🍽️👧👦",
+    lines:[["B","This spaghetti is delicious.","このスパゲッティ、とてもおいしい。"],
+           ["A","I'm glad you like it.","気に入ってくれてうれしいよ。"],
+           ["B","Did you cook it yourself?","自分で作ったの？"]],
+    choices:[["No, I'm not hungry.","ううん、おなかはすいてないよ。"],["It was too expensive.","高すぎたよ。"],["Yes, my father taught me.","うん、父が教えてくれたんだ。"]],
+    answer:3, responder:"A" },
+  { id:"s1-10", part:1, pic:"🐕🌳👦👧",
+    lines:[["A","Is that your dog, Mary?","あれは君の犬なの、メアリー？"],
+           ["B","Yes. His name is Max.","そうよ。名前はマックス。"],
+           ["A","How old is he?","何歳なの？"]],
+    choices:[["He likes the park.","公園が好きなの。"],["He's three.","3歳よ。"],["He's very big.","とても大きいの。"]],
+    answer:2, responder:"B" },
+
+  // ---------- 第2部（4択・印刷あり・2回） ----------
+  { id:"s1-11", part:2,
+    lines:[["A","Amy, are you free this Sunday?","エイミー、今度の日曜日はひま？"],
+           ["B","No, I have to visit my aunt in Nagoya.","ううん、名古屋のおばさんの家に行かなきゃいけないの。"],
+           ["A","Oh, that's too bad. I wanted to go fishing with you.","ああ、残念。いっしょにつりに行きたかったんだ。"],
+           ["B","Let's go next week, Tom.","来週行こうよ、トム。"]],
+    q:["What will Amy do this Sunday?","エイミーは今度の日曜日に何をしますか。"],
+    choices:[["Go fishing.","つりに行く。"],["Visit her aunt.","おばを訪ねる。"],["Study with Tom.","トムと勉強する。"],["Stay home.","家にいる。"]],
+    answer:2 },
+  { id:"s1-12", part:2,
+    lines:[["B","Dad, where are my glasses?","お父さん、私のめがねどこ？"],
+           ["A","I saw them in the kitchen this morning.","けさ台所で見たよ。"],
+           ["B","I already looked there.","そこはもう探したの。"],
+           ["A","Then check the living room, near the TV.","じゃあ居間のテレビの近くを見てごらん。"]],
+    q:["What is the girl looking for?","女の子は何を探していますか。"],
+    choices:[["Her glasses.","めがね。"],["Her TV.","テレビ。"],["Her bag.","かばん。"],["Her book.","本。"]],
+    answer:1 },
+  { id:"s1-13", part:2,
+    lines:[["A","How was your trip to Hokkaido, Kate?","北海道の旅行はどうだった、ケイト？"],
+           ["B","It was great. It snowed a lot.","すごくよかったよ。雪がたくさん降ったの。"],
+           ["A","Did you go skiing?","スキーには行った？"],
+           ["B","Yes, for the first time. It was difficult but fun.","うん、初めて。難しかったけど楽しかった。"]],
+    q:["What did Kate do in Hokkaido?","ケイトは北海道で何をしましたか。"],
+    choices:[["She went fishing.","つりに行った。"],["She went skating.","スケートに行った。"],["She taught skiing.","スキーを教えた。"],["She went skiing for the first time.","初めてスキーに行った。"]],
+    answer:4 },
+  { id:"s1-14", part:2,
+    lines:[["B","Excuse me. How much is this T-shirt?","すみません。このTシャツはいくらですか。"],
+           ["A","It's twenty dollars.","20ドルです。"],
+           ["B","Do you have a smaller one?","もっと小さいのはありますか。"],
+           ["A","Sorry, we only have large ones.","すみません、大きいのしかないんです。"]],
+    q:["What is the problem?","何が問題ですか。"],
+    choices:[["The T-shirt is too expensive.","Tシャツが高すぎる。"],["The store is closed.","店が閉まっている。"],["The store doesn't have a small T-shirt.","店に小さいTシャツがない。"],["The T-shirt is the wrong color.","Tシャツの色がちがう。"]],
+    answer:3 },
+  { id:"s1-15", part:2,
+    lines:[["A","Mom, can I go to Ken's house after school?","お母さん、放課後ケンの家に行ってもいい？"],
+           ["B","Did you finish your homework?","宿題は終わったの？"],
+           ["A","Not yet. I'll do it after dinner.","まだ。夕ごはんのあとにやるよ。"],
+           ["B","No. Do it first, then you can go.","だめ。先にやってから行きなさい。"]],
+    q:["What does the boy's mother want him to do?","男の子の母親は、男の子に何をしてほしいと思っていますか。"],
+    choices:[["Do his homework first.","先に宿題をする。"],["Eat dinner early.","早く夕ごはんを食べる。"],["Call Ken.","ケンに電話する。"],["Come home before dinner.","夕ごはんの前に帰る。"]],
+    answer:1 },
+  { id:"s1-16", part:2,
+    lines:[["B","What time does the movie start?","映画は何時に始まるの？"],
+           ["A","At seven thirty.","7時半だよ。"],
+           ["B","Let's meet at the station at seven, then.","じゃあ、7時に駅で会おう。"],
+           ["A","OK. See you there.","わかった。駅でね。"]],
+    q:["What time will they meet?","2人は何時に会いますか。"],
+    choices:[["At 6:30.","6時30分。"],["At 7:00.","7時。"],["At 7:30.","7時30分。"],["At 8:00.","8時。"]],
+    answer:2 },
+  { id:"s1-17", part:2,
+    lines:[["A","Lisa, you look tired.","リサ、つかれているみたいだね。"],
+           ["B","I went to bed late last night.","きのうの夜、寝るのがおそかったの。"],
+           ["A","Why?","どうして？"],
+           ["B","I was watching a soccer game on TV.","テレビでサッカーの試合を見ていたの。"]],
+    q:["Why is Lisa tired?","リサはなぜつかれているのですか。"],
+    choices:[["She played soccer.","サッカーをした。"],["She studied for a test.","テスト勉強をした。"],["She got up early.","早起きした。"],["She watched a soccer game until late.","おそくまでサッカーの試合を見た。"]],
+    answer:4 },
+  { id:"s1-18", part:2,
+    lines:[["B","Hi, Mike. Is that a new bike?","やあ、マイク。それ新しい自転車？"],
+           ["A","Yes. My grandfather bought it for me.","うん。おじいちゃんが買ってくれたんだ。"],
+           ["B","Wow. It's really nice.","わあ。すごくいいね。"],
+           ["A","Thanks. I'm going to ride it to the lake tomorrow.","ありがとう。あした湖まで乗っていくんだ。"]],
+    q:["Who bought Mike's bike?","マイクの自転車を買ったのはだれですか。"],
+    choices:[["His father.","父。"],["His friend.","友だち。"],["His grandfather.","祖父。"],["His brother.","兄か弟。"]],
+    answer:3 },
+  { id:"s1-19", part:2,
+    lines:[["A","Excuse me. Does this train go to Kyoto?","すみません。この電車は京都に行きますか。"],
+           ["B","No. You need to take the next one.","いいえ。次の電車に乗ってください。"],
+           ["A","When does it come?","いつ来ますか。"],
+           ["B","In ten minutes, on Track 3.","10分後に、3番線に来ます。"]],
+    q:["What does the man need to do?","男の人は何をする必要がありますか。"],
+    choices:[["Wait for the next train.","次の電車を待つ。"],["Buy a ticket.","切符を買う。"],["Take a bus.","バスに乗る。"],["Go to Track 10.","10番線に行く。"]],
+    answer:1 },
+  { id:"s1-20", part:2,
+    lines:[["B","I'm going to make curry tonight.","今夜はカレーを作るよ。"],
+           ["A","Do we have any potatoes?","じゃがいもはある？"],
+           ["B","No. Can you buy some on your way home?","ないの。帰りに買ってきてくれる？"],
+           ["A","Sure. I'll stop at the supermarket.","いいよ。スーパーに寄るね。"]],
+    q:["What will the man buy?","男の人は何を買いますか。"],
+    choices:[["Carrots.","にんじん。"],["Rice.","お米。"],["Curry.","カレー。"],["Potatoes.","じゃがいも。"]],
+    answer:4 },
+
+  // ---------- 第3部（4択・印刷あり・2回） ----------
+  { id:"s1-21", part:3, voice:"B",
+    lines:[["B","Yuki likes drawing pictures.","ユキは絵をかくのが好きです。"],
+           ["B","Last month, she joined the art club at school.","先月、学校の美術部に入りました。"],
+           ["B","This weekend, she will paint a picture of Mt. Fuji for a contest.","今週末、コンテストのために富士山の絵をかきます。"]],
+    q:["What will Yuki do this weekend?","ユキは今週末に何をしますか。"],
+    choices:[["Join the art club.","美術部に入る。"],["Climb Mt. Fuji.","富士山に登る。"],["Paint a picture for a contest.","コンテストのために絵をかく。"],["Visit a museum.","美術館に行く。"]],
+    answer:3 },
+  { id:"s1-22", part:3, voice:"A",
+    lines:[["A","Hello, everyone. Thank you for coming to Green Park Zoo.","みなさん、こんにちは。グリーンパーク動物園にようこそ。"],
+           ["A","Today, you can give food to the penguins at two o'clock.","今日は2時にペンギンにえさをあげることができます。"],
+           ["A","Please don't give food to the other animals.","ほかの動物にはえさをあげないでください。"]],
+    q:["What can people do at two o'clock?","人々は2時に何ができますか。"],
+    choices:[["Watch a movie.","映画を見る。"],["Feed the penguins.","ペンギンにえさをあげる。"],["Take pictures with lions.","ライオンと写真をとる。"],["Buy food at the shop.","売店で食べ物を買う。"]],
+    answer:2 },
+  { id:"s1-23", part:3, voice:"A",
+    lines:[["A","My brother and I usually walk to school.","兄とぼくは、ふだん歩いて学校に行きます。"],
+           ["A","But this morning, it was raining hard, so our father drove us to school.","でもけさは雨が強かったので、父が車で学校まで送ってくれました。"],
+           ["A","We arrived early.","早く着きました。"]],
+    q:["How did the boy get to school this morning?","男の子はけさ、どうやって学校に行きましたか。"],
+    choices:[["By bus.","バスで。"],["By bike.","自転車で。"],["On foot.","歩いて。"],["By car.","車で。"]],
+    answer:4 },
+  { id:"s1-24", part:3, voice:"B",
+    lines:[["B","Jack is from Canada.","ジャックはカナダ出身です。"],
+           ["B","He came to Japan two years ago to teach English.","2年前、英語を教えるために日本に来ました。"],
+           ["B","He loves Japanese food, especially sushi.","日本の食べ物が大好きで、特におすしが好きです。"],
+           ["B","Next year, he wants to learn how to make it.","来年は、おすしの作り方を習いたいと思っています。"]],
+    q:["What does Jack want to do next year?","ジャックは来年何をしたいと思っていますか。"],
+    choices:[["Learn to make sushi.","おすしの作り方を習う。"],["Go back to Canada.","カナダに帰る。"],["Teach Japanese.","日本語を教える。"],["Open a restaurant.","レストランを開く。"]],
+    answer:1 },
+  { id:"s1-25", part:3, voice:"A",
+    lines:[["A","Last Saturday, Emily went shopping with her mother.","先週の土曜日、エミリーはお母さんと買い物に行きました。"],
+           ["A","She wanted a blue sweater, but the store didn't have one.","青いセーターがほしかったのですが、店にありませんでした。"],
+           ["A","So she bought a white one instead.","そこで、代わりに白いセーターを買いました。"]],
+    q:["What did Emily buy?","エミリーは何を買いましたか。"],
+    choices:[["A blue sweater.","青いセーター。"],["A white sweater.","白いセーター。"],["A blue bag.","青いかばん。"],["A white hat.","白いぼうし。"]],
+    answer:2 },
+  { id:"s1-26", part:3, voice:"B",
+    lines:[["B","Attention, please. The library will close early today because of a meeting.","お知らせします。今日は会議のため、図書館を早く閉めます。"],
+           ["B","It will close at four o'clock instead of six.","6時ではなく4時に閉まります。"],
+           ["B","Thank you.","よろしくお願いします。"]],
+    q:["What time will the library close today?","図書館は今日何時に閉まりますか。"],
+    choices:[["At 4:00.","4時。"],["At 5:00.","5時。"],["At 6:00.","6時。"],["At 7:00.","7時。"]],
+    answer:1 },
+  { id:"s1-27", part:3, voice:"A",
+    lines:[["A","Mark has a sister and a brother.","マークには姉と兄がいます。"],
+           ["A","His sister is a nurse, and his brother is a college student.","姉は看護師で、兄は大学生です。"],
+           ["A","Mark wants to be a doctor in the future, so he studies hard every day.","マークは将来医者になりたいので、毎日一生けんめい勉強しています。"]],
+    q:["What does Mark want to be?","マークは何になりたいと思っていますか。"],
+    choices:[["A nurse.","看護師。"],["A teacher.","先生。"],["A college student.","大学生。"],["A doctor.","医者。"]],
+    answer:4 },
+  { id:"s1-28", part:3, voice:"B",
+    lines:[["B","I usually play tennis with my friends on Sundays.","私はふだん、日曜日に友だちとテニスをします。"],
+           ["B","But last Sunday, I hurt my leg, so I couldn't play.","でも先週の日曜日は足をけがしたので、できませんでした。"],
+           ["B","I stayed home and read a book.","家にいて本を読みました。"]],
+    q:["Why couldn't the girl play tennis last Sunday?","女の子は先週の日曜日、なぜテニスができなかったのですか。"],
+    choices:[["It was raining.","雨が降っていた。"],["Her friends were busy.","友だちがいそがしかった。"],["She hurt her leg.","足をけがした。"],["She had to study.","勉強しなければならなかった。"]],
+    answer:3 },
+  { id:"s1-29", part:3, voice:"A",
+    lines:[["A","Ms. Brown is a music teacher at a junior high school.","ブラウン先生は中学校の音楽の先生です。"],
+           ["A","After work, she often sings in a small band.","仕事のあと、小さなバンドでよく歌っています。"],
+           ["A","The band will have a concert next month.","そのバンドは来月コンサートを開きます。"]],
+    q:["What will Ms. Brown's band do next month?","ブラウン先生のバンドは来月何をしますか。"],
+    choices:[["Have a concert.","コンサートを開く。"],["Make a CD.","CDを作る。"],["Visit a school.","学校を訪ねる。"],["Buy new guitars.","新しいギターを買う。"]],
+    answer:1 },
+  { id:"s1-30", part:3, voice:"B",
+    lines:[["B","Tomorrow is Kenta's mother's birthday.","あしたはケンタのお母さんの誕生日です。"],
+           ["B","Kenta and his father are going to cook dinner for her.","ケンタとお父さんは、お母さんのために夕ごはんを作るつもりです。"],
+           ["B","Kenta will also give her some flowers.","ケンタは花もあげるつもりです。"]],
+    q:["What will Kenta give his mother?","ケンタはお母さんに何をあげますか。"],
+    choices:[["A cake.","ケーキ。"],["A card.","カード。"],["A book.","本。"],["Some flowers.","花。"]],
+    answer:4 }
+  ]
+},
+{
+  id: "s2",
+  title: "第2回",
+  items: [
+  { id:"s2-01", part:1, pic:"📝🏫👦👩‍🏫",
+    lines:[["A","Ms. Green, I have a question about the homework.","グリーン先生、宿題について質問があります。"],
+           ["B","Sure, what is it?","いいですよ、何ですか。"],
+           ["A","When do we have to give it to you?","いつまでに出せばいいですか。"]],
+    choices:[["By next Monday.","次の月曜日までです。"],["It's on page ten.","10ページにあります。"],["In the teachers' room.","職員室で。"]],
+    answer:1, responder:"B" },
+  { id:"s2-02", part:1, pic:"🎒🚪👧👨",
+    lines:[["B","Dad, I'm going out.","お父さん、出かけてくるね。"],
+           ["A","Where are you going?","どこに行くの？"],
+           ["B","To the library to study with Kumi.","図書館でクミと勉強するの。"]],
+    choices:[["I'll take the bus.","バスに乗るよ。"],["OK. Come home by five.","わかった。5時までに帰ってきなさい。"],["It's my favorite book.","ぼくの好きな本だよ。"]],
+    answer:2, responder:"A" },
+  { id:"s2-03", part:1, pic:"🍎🛒👦👩",
+    lines:[["A","How much are these apples?","このりんごはいくらですか。"],
+           ["B","They're 100 yen each.","1個100円です。"],
+           ["A","I'll take four, please.","4個ください。"]],
+    choices:[["I like red ones.","赤いのが好きです。"],["They're from Aomori.","青森産です。"],["That'll be 400 yen.","400円になります。"]],
+    answer:3, responder:"B" },
+  { id:"s2-04", part:1, pic:"🎸🎤👧👦",
+    lines:[["B","Do you want to join our band?","私たちのバンドに入らない？"],
+           ["A","I'd love to, but I can't play any instruments.","入りたいけど、楽器が何もひけないんだ。"],
+           ["B","You can sing for us!","歌えばいいよ！"]],
+    choices:[["OK, I'll try.","わかった、やってみる。"],["It was last night.","きのうの夜だったよ。"],["I have two guitars.","ギターを2本持っているよ。"]],
+    answer:1, responder:"A" },
+  { id:"s2-05", part:1, pic:"🌡️🛏️👩👦",
+    lines:[["B","What's wrong, Bill?","どうしたの、ビル？"],
+           ["A","I have a headache.","頭がいたいんだ。"],
+           ["B","Did you take any medicine?","薬は飲んだ？"]],
+    choices:[["At the hospital.","病院で。"],["Not yet. I'll take some now.","まだ。今から飲むよ。"],["Every morning.","毎朝。"]],
+    answer:2, responder:"A" },
+  { id:"s2-06", part:1, pic:"🎁🎈👦👧",
+    lines:[["A","Happy birthday, Sarah! This is for you.","誕生日おめでとう、サラ！これをどうぞ。"],
+           ["B","Thank you! Can I open it now?","ありがとう！今開けてもいい？"],
+           ["A","Of course.","もちろん。"]],
+    choices:[["Wow, a nice watch!","わあ、すてきな時計！"],["I'm fourteen.","14歳よ。"],["See you tomorrow.","またあしたね。"]],
+    answer:1, responder:"B" },
+  { id:"s2-07", part:1, pic:"🏖️📷👨👩",
+    lines:[["A","Where did you go during summer vacation?","夏休みはどこに行ったの？"],
+           ["B","I went to Okinawa with my family.","家族と沖縄に行ったよ。"],
+           ["A","Did you swim in the sea?","海で泳いだ？"]],
+    choices:[["By plane.","飛行機で。"],["For a week.","1週間。"],["Yes, every day.","うん、毎日。"]],
+    answer:3, responder:"B" },
+  { id:"s2-08", part:1, pic:"🍜🍳👧👨",
+    lines:[["B","Are you hungry, Dad?","おなかすいてる、お父さん？"],
+           ["A","Yes, very.","うん、とても。"],
+           ["B","Shall I make some noodles?","めんを作ろうか？"]],
+    choices:[["At the restaurant.","レストランで。"],["I already washed them.","もう洗ったよ。"],["That sounds great.","それはいいね。"]],
+    answer:3, responder:"A" },
+  { id:"s2-09", part:1, pic:"⏰😴👦👩",
+    lines:[["A","Mom, I'm going to be late!","お母さん、ちこくしそう！"],
+           ["B","Why didn't you get up earlier?","どうしてもっと早く起きなかったの？"],
+           ["A","My alarm clock didn't ring.","目覚まし時計が鳴らなかったんだ。"]],
+    choices:[["It's a new clock.","新しい時計よ。"],["Well, hurry up and eat breakfast.","じゃあ、急いで朝ごはんを食べなさい。"],["I'll go to bed.","もう寝るわ。"]],
+    answer:2, responder:"B" },
+  { id:"s2-10", part:1, pic:"🖥️📧👩👨",
+    lines:[["B","Can you help me with this computer?","このパソコンのことで手伝ってくれる？"],
+           ["A","Sure. What's the problem?","いいよ。どうしたの？"],
+           ["B","I can't send an e-mail.","メールが送れないの。"]],
+    choices:[["Let me see.","ちょっと見せて。"],["I bought it last year.","去年買ったんだ。"],["No, thank you.","いいえ、けっこうです。"]],
+    answer:1, responder:"A" },
+
+  { id:"s2-11", part:2,
+    lines:[["A","Jane, what are you going to do this summer?","ジェーン、この夏は何をするの？"],
+           ["B","I'm going to visit my cousin in Australia.","オーストラリアのいとこの家に行くの。"],
+           ["A","Sounds fun. How long will you stay?","楽しそう。どのくらいいるの？"],
+           ["B","For three weeks.","3週間よ。"]],
+    q:["How long will Jane stay in Australia?","ジェーンはオーストラリアにどのくらいいますか。"],
+    choices:[["For one week.","1週間。"],["For two weeks.","2週間。"],["For three weeks.","3週間。"],["For a month.","1か月。"]],
+    answer:3 },
+  { id:"s2-12", part:2,
+    lines:[["B","Excuse me. Is there a bookstore near here?","すみません。この近くに本屋はありますか。"],
+           ["A","Yes, there's one next to the hospital.","はい、病院のとなりにあります。"],
+           ["B","Is it open now?","今開いていますか。"],
+           ["A","No, it opens at ten.","いいえ、10時に開きます。"]],
+    q:["Where is the bookstore?","本屋はどこにありますか。"],
+    choices:[["Next to the hospital.","病院のとなり。"],["In front of the station.","駅の前。"],["Behind the school.","学校のうら。"],["Near the park.","公園の近く。"]],
+    answer:1 },
+  { id:"s2-13", part:2,
+    lines:[["A","Mom, can I have a dog?","お母さん、犬を飼ってもいい？"],
+           ["B","We live in an apartment, Ken. We can't have a dog here.","うちはマンションでしょ、ケン。ここでは犬は飼えないのよ。"],
+           ["A","How about a cat?","じゃあ、ねこは？"],
+           ["B","Sorry, no animals.","ごめんね、動物はだめなの。"]],
+    q:["Why can't Ken have a dog?","ケンはなぜ犬を飼えないのですか。"],
+    choices:[["His mother doesn't like dogs.","母親が犬をきらいだから。"],["Dogs are expensive.","犬は高いから。"],["He has a cat.","ねこを飼っているから。"],["They live in an apartment.","マンションに住んでいるから。"]],
+    answer:4 },
+  { id:"s2-14", part:2,
+    lines:[["B","Hi, Tom. Do you have any plans for Saturday?","やあ、トム。土曜日は何か予定ある？"],
+           ["A","I'm going to play baseball in the morning.","午前中は野球をするよ。"],
+           ["B","How about the afternoon? Let's go to a movie.","午後はどう？映画に行こうよ。"],
+           ["A","Good idea.","いいね。"]],
+    q:["What will they do on Saturday afternoon?","2人は土曜日の午後に何をしますか。"],
+    choices:[["Play baseball.","野球をする。"],["Go to a movie.","映画に行く。"],["Study together.","いっしょに勉強する。"],["Go shopping.","買い物に行く。"]],
+    answer:2 },
+  { id:"s2-15", part:2,
+    lines:[["A","Did you clean your room, Lucy?","部屋のそうじはした、ルーシー？"],
+           ["B","Yes, I did, Dad.","うん、したよ、お父さん。"],
+           ["A","Great. Can you wash the dishes, too?","えらいね。お皿も洗ってくれる？"],
+           ["B","OK, after I finish my homework.","いいよ、宿題が終わってからね。"]],
+    q:["What will Lucy do first?","ルーシーは先に何をしますか。"],
+    choices:[["Clean her room.","部屋のそうじをする。"],["Wash the dishes.","お皿を洗う。"],["Finish her homework.","宿題を終わらせる。"],["Cook dinner.","夕ごはんを作る。"]],
+    answer:3 },
+  { id:"s2-16", part:2,
+    lines:[["B","How did you come here, Mr. Smith?","ここまで何で来たんですか、スミスさん。"],
+           ["A","I came by bus.","バスで来ました。"],
+           ["B","Is your car broken?","車がこわれているんですか。"],
+           ["A","No. My wife is using it today.","いいえ。今日は妻が使っているんです。"]],
+    q:["Why did Mr. Smith take the bus?","スミスさんはなぜバスに乗ったのですか。"],
+    choices:[["His car is broken.","車がこわれているから。"],["His wife is using the car.","妻が車を使っているから。"],["He likes buses.","バスが好きだから。"],["The station is near.","駅が近いから。"]],
+    answer:2 },
+  { id:"s2-17", part:2,
+    lines:[["A","Emily, whose umbrella is this?","エミリー、これはだれのかさ？"],
+           ["B","I think it's Ms. Tanaka's.","田中先生のだと思う。"],
+           ["A","Really? It looks like Bob's.","本当？ボブのに見えるけど。"],
+           ["B","No, Bob's is black.","ちがうよ、ボブのは黒いの。"]],
+    q:["Whose umbrella is it?","それはだれのかさですか。"],
+    choices:[["Ms. Tanaka's.","田中先生の。"],["Bob's.","ボブの。"],["Emily's.","エミリーの。"],["The boy's.","男の子の。"]],
+    answer:1 },
+  { id:"s2-18", part:2,
+    lines:[["B","I'm going to the convenience store.","コンビニに行ってくるね。"],
+           ["A","Can you get me some milk?","牛乳を買ってきてくれる？"],
+           ["B","Sure. Anything else?","いいよ。ほかには？"],
+           ["A","Some bread, too, please.","パンもお願い。"]],
+    q:["What does the man want?","男の人は何がほしいのですか。"],
+    choices:[["Milk and bread.","牛乳とパン。"],["Milk and eggs.","牛乳と卵。"],["Juice and bread.","ジュースとパン。"],["Only milk.","牛乳だけ。"]],
+    answer:1 },
+  { id:"s2-19", part:2,
+    lines:[["A","Hello, Green Restaurant.","はい、グリーン・レストランです。"],
+           ["B","Hi. I'd like to make a reservation for Friday night.","もしもし。金曜日の夜に予約をしたいのですが。"],
+           ["A","For how many people?","何名様ですか。"],
+           ["B","Four, at seven o'clock.","4人で、7時にお願いします。"]],
+    q:["What is the woman doing?","女の人は何をしていますか。"],
+    choices:[["Ordering food.","料理を注文している。"],["Making a reservation.","予約をしている。"],["Buying a ticket.","切符を買っている。"],["Cooking dinner.","夕ごはんを作っている。"]],
+    answer:2 },
+  { id:"s2-20", part:2,
+    lines:[["B","You're good at English, Taro.","英語が上手だね、タロウ。"],
+           ["A","Thanks. I watch English movies every weekend.","ありがとう。毎週末、英語の映画を見ているんだ。"],
+           ["B","Is that how you practice?","そうやって練習しているの？"],
+           ["A","Yes. I also talk with my teacher after school.","うん。放課後に先生とも話しているよ。"]],
+    q:["How does Taro practice English?","タロウはどうやって英語を練習していますか。"],
+    choices:[["He goes to America.","アメリカに行く。"],["He reads English books.","英語の本を読む。"],["He writes letters.","手紙を書く。"],["He watches English movies.","英語の映画を見る。"]],
+    answer:4 },
+
+  { id:"s2-21", part:3, voice:"B",
+    lines:[["B","Last Sunday, Saki went to the zoo with her family.","先週の日曜日、サキは家族と動物園に行きました。"],
+           ["B","She wanted to see the pandas, but there were many people.","パンダを見たかったのですが、人がたくさんいました。"],
+           ["B","So she saw the elephants first.","それで、先にゾウを見ました。"]],
+    q:["What did Saki see first?","サキは最初に何を見ましたか。"],
+    choices:[["Pandas.","パンダ。"],["Elephants.","ゾウ。"],["Lions.","ライオン。"],["Monkeys.","サル。"]],
+    answer:2 },
+  { id:"s2-22", part:3, voice:"A",
+    lines:[["A","Welcome to Star Department Store.","スター・デパートにようこそ。"],
+           ["A","Today, all shoes are twenty percent off.","本日、くつはすべて2割引きです。"],
+           ["A","The sale is on the third floor. It will finish at six p.m.","セールは3階で、午後6時までです。"]],
+    q:["Where is the sale?","セールはどこでやっていますか。"],
+    choices:[["On the first floor.","1階。"],["On the second floor.","2階。"],["On the third floor.","3階。"],["On the sixth floor.","6階。"]],
+    answer:3 },
+  { id:"s2-23", part:3, voice:"A",
+    lines:[["A","I have a dog named Kuro.","ぼくはクロという名前の犬を飼っています。"],
+           ["A","Every morning, I walk him in the park before school.","毎朝、学校に行く前に公園でクロを散歩させます。"],
+           ["A","Yesterday, he ran after a cat, and I had to run, too.","きのうはクロがねこを追いかけて、ぼくも走らなければなりませんでした。"]],
+    q:["What does the boy do every morning?","男の子は毎朝何をしますか。"],
+    choices:[["He runs in the park.","公園で走る。"],["He plays with a cat.","ねこと遊ぶ。"],["He feeds his cat.","ねこにえさをあげる。"],["He walks his dog.","犬の散歩をする。"]],
+    answer:4 },
+  { id:"s2-24", part:3, voice:"B",
+    lines:[["B","Kate is a high school student. She is in the tennis club.","ケイトは高校生で、テニス部に入っています。"],
+           ["B","She practices after school three days a week.","週に3日、放課後に練習しています。"],
+           ["B","Her dream is to play in a big tournament.","夢は大きな大会に出ることです。"]],
+    q:["How often does Kate practice tennis?","ケイトはどのくらいテニスを練習しますか。"],
+    choices:[["Three days a week.","週に3日。"],["Once a week.","週に1回。"],["Twice a week.","週に2回。"],["Every day.","毎日。"]],
+    answer:1 },
+  { id:"s2-25", part:3, voice:"A",
+    lines:[["A","Yesterday was Mr. Mori's last day at our school.","きのうは森先生が私たちの学校にいる最後の日でした。"],
+           ["A","He taught science for thirty years.","先生は30年間、理科を教えました。"],
+           ["A","The students gave him a big card and some flowers.","生徒たちは大きなカードと花をおくりました。"]],
+    q:["What did Mr. Mori teach?","森先生は何を教えていましたか。"],
+    choices:[["Math.","数学。"],["Science.","理科。"],["English.","英語。"],["Music.","音楽。"]],
+    answer:2 },
+  { id:"s2-26", part:3, voice:"B",
+    lines:[["B","Attention, passengers.","乗客のみなさまにお知らせします。"],
+           ["B","The next train to Tokyo will be twenty minutes late because of the snow.","次の東京行きの電車は、雪のため20分おくれます。"],
+           ["B","We are sorry for the trouble.","ご迷惑をおかけして申しわけありません。"]],
+    q:["Why will the train be late?","電車はなぜおくれるのですか。"],
+    choices:[["Because of the snow.","雪のため。"],["Because of an accident.","事故のため。"],["Because of the rain.","雨のため。"],["Because of the wind.","風のため。"]],
+    answer:1 },
+  { id:"s2-27", part:3, voice:"B",
+    lines:[["B","My family has a small garden.","私の家には小さな庭があります。"],
+           ["B","My father grows tomatoes, and my mother grows flowers.","父はトマトを、母は花を育てています。"],
+           ["B","This year, I started growing strawberries. I can't wait to eat them.","今年、私はいちごを育て始めました。食べるのが待ちきれません。"]],
+    q:["What did the girl start growing this year?","女の子は今年、何を育て始めましたか。"],
+    choices:[["Tomatoes.","トマト。"],["Flowers.","花。"],["Potatoes.","じゃがいも。"],["Strawberries.","いちご。"]],
+    answer:4 },
+  { id:"s2-28", part:3, voice:"A",
+    lines:[["A","Paul wanted to buy a new video game, but it was expensive.","ポールは新しいゲームを買いたかったのですが、高かったのです。"],
+           ["A","So he helped his parents at home for two months to get money.","そこで、お金をもらうために2か月間、家で親の手伝いをしました。"],
+           ["A","Last weekend, he finally bought it.","先週末、ついにそれを買いました。"]],
+    q:["How did Paul get the money?","ポールはどうやってお金を手に入れましたか。"],
+    choices:[["He sold his old games.","古いゲームを売った。"],["He helped his parents.","親の手伝いをした。"],["His grandmother gave it to him.","祖母がくれた。"],["He worked at a store.","店で働いた。"]],
+    answer:2 },
+  { id:"s2-29", part:3, voice:"B",
+    lines:[["B","Hello, class. Tomorrow we are going to visit a museum.","みなさん、あしたは博物館に行きます。"],
+           ["B","Please come to school at eight thirty.","8時30分に学校に来てください。"],
+           ["B","Don't forget to bring your lunch.","お昼ごはんを忘れずに持ってきてください。"]],
+    q:["What do the students have to bring?","生徒は何を持ってこなければなりませんか。"],
+    choices:[["Their lunch.","お昼ごはん。"],["Their notebooks.","ノート。"],["Some money.","お金。"],["A camera.","カメラ。"]],
+    answer:1 },
+  { id:"s2-30", part:3, voice:"A",
+    lines:[["A","Ryo likes cooking.","リョウは料理が好きです。"],
+           ["A","Last night, he made hamburgers for his family. His sister said they were delicious.","きのうの夜、家族にハンバーグを作りました。妹はおいしいと言いました。"],
+           ["A","Next time, he wants to make a cake.","次はケーキを作りたいと思っています。"]],
+    q:["What does Ryo want to make next time?","リョウは次に何を作りたいと思っていますか。"],
+    choices:[["Hamburgers.","ハンバーグ。"],["Curry.","カレー。"],["A cake.","ケーキ。"],["Pizza.","ピザ。"]],
+    answer:3 }
+  ]
+},
+{
+  id: "s3",
+  title: "第3回",
+  items: [
+  { id:"s3-01", part:1, pic:"🚲🔧👧👨",
+    lines:[["B","Dad, my bike is broken.","お父さん、自転車がこわれちゃった。"],
+           ["A","What happened?","どうしたの？"],
+           ["B","The tire is flat. Can you fix it?","タイヤがパンクしたの。直せる？"]],
+    choices:[["Sure, after lunch.","いいよ、お昼ごはんのあとでね。"],["It's blue.","青だよ。"],["I went by bike.","自転車で行ったよ。"]],
+    answer:1, responder:"A" },
+  { id:"s3-02", part:1, pic:"📖🌙👦👩",
+    lines:[["A","Mom, can I read one more page?","お母さん、もう1ページ読んでもいい？"],
+           ["B","It's already ten o'clock.","もう10時よ。"],
+           ["A","Just five more minutes, please.","あと5分だけ、お願い。"]],
+    choices:[["I read it last week.","先週読んだわ。"],["OK, but then go to bed.","いいわ、でもそのあとは寝なさい。"],["It's very long.","とても長いわね。"]],
+    answer:2, responder:"B" },
+  { id:"s3-03", part:1, pic:"🎭🏫👦👧",
+    lines:[["A","Are you in the tennis club, Nancy?","テニス部に入っているの、ナンシー？"],
+           ["B","No, I'm in the drama club.","ううん、演劇部よ。"],
+           ["A","What are you practicing now?","今は何を練習しているの？"]],
+    choices:[["A play about a king.","王様の劇よ。"],["Every Friday.","毎週金曜日。"],["With my brother.","兄といっしょに。"]],
+    answer:1, responder:"B" },
+  { id:"s3-04", part:1, pic:"🍦☀️👧👦",
+    lines:[["B","It's so hot today.","今日はすごく暑いね。"],
+           ["A","Let's get some ice cream.","アイスクリームを買おうよ。"],
+           ["B","Good idea. Which flavor do you like?","いいね。何味が好き？"]],
+    choices:[["At the shop over there.","あそこの店で。"],["Chocolate is my favorite.","チョコレートがいちばん好き。"],["It's 300 yen.","300円だよ。"]],
+    answer:2, responder:"A" },
+  { id:"s3-05", part:1, pic:"🧳✈️👦👩",
+    lines:[["A","Have a nice trip, Mom.","いってらっしゃい、お母さん。"],
+           ["B","Thanks. I'll call you when I get to London.","ありがとう。ロンドンに着いたら電話するね。"],
+           ["A","When will you come back?","いつ帰ってくるの？"]],
+    choices:[["By plane.","飛行機で。"],["With my friend.","友だちといっしょに。"],["Next Wednesday.","次の水曜日よ。"]],
+    answer:3, responder:"B" },
+  { id:"s3-06", part:1, pic:"📸🗼👩👨",
+    lines:[["B","Excuse me. Could you take our picture?","すみません。写真をとっていただけますか。"],
+           ["A","Sure. Please stand in front of the tower.","いいですよ。塔の前に立ってください。"],
+           ["B","Thank you. Just press this button.","ありがとう。このボタンをおすだけです。"]],
+    choices:[["OK. Say cheese!","わかりました。はい、チーズ！"],["It's a nice tower.","すてきな塔ですね。"],["I bought a camera.","カメラを買いました。"]],
+    answer:1, responder:"A" },
+  { id:"s3-07", part:1, pic:"🏀🦷👦👧",
+    lines:[["A","Can you play basketball with us, Meg?","いっしょにバスケットボールをしない、メグ？"],
+           ["B","Sorry, I have to go to the dentist.","ごめん、歯医者に行かなきゃいけないの。"],
+           ["A","Maybe next time, then.","じゃあ、また今度ね。"]],
+    choices:[["I like basketball.","バスケットボールが好き。"],["Yes, let's do that.","うん、そうしよう。"],["My teeth are white.","私の歯は白いよ。"]],
+    answer:2, responder:"B" },
+  { id:"s3-08", part:1, pic:"🐱🌧️👧👨",
+    lines:[["B","Dad, there's a small cat outside.","お父さん、外に小さいねこがいるよ。"],
+           ["A","It's wet from the rain.","雨でぬれているね。"],
+           ["B","Can we give it some milk?","牛乳をあげてもいい？"]],
+    choices:[["It's raining hard.","雨が強いね。"],["I like dogs.","犬が好きだよ。"],["Yes, but only a little.","いいよ、でも少しだけね。"]],
+    answer:3, responder:"A" },
+  { id:"s3-09", part:1, pic:"📐✏️👦👧",
+    lines:[["A","I don't understand this math problem.","この数学の問題がわからないんだ。"],
+           ["B","Let me help you.","手伝ってあげる。"],
+           ["A","Thanks. You're so good at math.","ありがとう。数学が本当に得意だね。"]],
+    choices:[["Thanks. I like numbers.","ありがとう。数字が好きなの。"],["It's in my bag.","かばんの中よ。"],["Next to the eraser.","消しゴムのとなり。"]],
+    answer:1, responder:"B" },
+  { id:"s3-10", part:1, pic:"🎫🎬👧👦",
+    lines:[["B","Do you have tickets for the movie?","映画のチケットはある？"],
+           ["A","Yes, I bought two online.","うん、ネットで2枚買ったよ。"],
+           ["B","How much were they?","いくらだった？"]],
+    choices:[["At the theater.","映画館で。"],["Two hours.","2時間。"],["1,500 yen each.","1枚1,500円だよ。"]],
+    answer:3, responder:"A" },
+
+  { id:"s3-11", part:2,
+    lines:[["B","Hi, Kevin. Where are you going?","やあ、ケビン。どこに行くの？"],
+           ["A","To the post office. I have to send a package to my grandmother.","郵便局だよ。おばあちゃんに荷物を送らなきゃいけないんだ。"],
+           ["B","Is it a present?","プレゼント？"],
+           ["A","Yes. It's a sweater for her birthday.","うん。誕生日のセーターなんだ。"]],
+    q:["What will Kevin send?","ケビンは何を送りますか。"],
+    choices:[["A letter.","手紙。"],["A sweater.","セーター。"],["A cake.","ケーキ。"],["A book.","本。"]],
+    answer:2 },
+  { id:"s3-12", part:2,
+    lines:[["A","Mom, have you seen my soccer shoes?","お母さん、ぼくのサッカーシューズ見なかった？"],
+           ["B","They're in the car, Jim.","車の中にあるわよ、ジム。"],
+           ["A","Oh, thanks. I need them for practice today.","ああ、ありがとう。今日の練習で使うんだ。"],
+           ["B","Hurry. You'll be late.","急いで。おくれるわよ。"]],
+    q:["Where are Jim's soccer shoes?","ジムのサッカーシューズはどこにありますか。"],
+    choices:[["In his room.","自分の部屋。"],["At school.","学校。"],["In the car.","車の中。"],["By the door.","ドアのそば。"]],
+    answer:3 },
+  { id:"s3-13", part:2,
+    lines:[["B","Ben, what time is it?","ベン、今何時？"],
+           ["A","It's three forty-five.","3時45分だよ。"],
+           ["B","Oh no! My piano lesson starts at four.","たいへん！ピアノのレッスンが4時に始まるの。"],
+           ["A","You should run!","走ったほうがいいよ！"]],
+    q:["What time does the girl's piano lesson start?","女の子のピアノのレッスンは何時に始まりますか。"],
+    choices:[["At 3:00.","3時。"],["At 3:45.","3時45分。"],["At 4:00.","4時。"],["At 4:15.","4時15分。"]],
+    answer:3 },
+  { id:"s3-14", part:2,
+    lines:[["A","Excuse me. I'm looking for a jacket for my son.","すみません。息子にジャケットを探しているのですが。"],
+           ["B","How about this green one?","この緑のはいかがですか。"],
+           ["A","He likes blue better.","息子は青のほうが好きなんです。"],
+           ["B","OK. We have a blue one here.","わかりました。青いのはこちらにあります。"]],
+    q:["What color does the man's son like?","男の人の息子は何色が好きですか。"],
+    choices:[["Green.","緑。"],["Black.","黒。"],["Red.","赤。"],["Blue.","青。"]],
+    answer:4 },
+  { id:"s3-15", part:2,
+    lines:[["B","Are you going to the festival tonight, Steve?","今夜のお祭りに行く、スティーブ？"],
+           ["A","I want to, but I have a cold.","行きたいけど、かぜをひいているんだ。"],
+           ["B","That's too bad. Get some rest.","それは残念。ゆっくり休んでね。"],
+           ["A","Thanks. I'll stay in bed.","ありがとう。寝ているよ。"]],
+    q:["Why won't Steve go to the festival?","スティーブはなぜお祭りに行かないのですか。"],
+    choices:[["He is sick.","体調が悪いから。"],["He has homework.","宿題があるから。"],["It is raining.","雨が降っているから。"],["He has to work.","仕事があるから。"]],
+    answer:1 },
+  { id:"s3-16", part:2,
+    lines:[["A","I'm hungry. Let's eat lunch.","おなかがすいた。お昼を食べよう。"],
+           ["B","Where do you want to go?","どこに行きたい？"],
+           ["A","How about the Italian restaurant near the park?","公園の近くのイタリア料理の店はどう？"],
+           ["B","It's closed on Mondays. Let's go to the noodle shop.","月曜日はお休みよ。めんの店に行こう。"]],
+    q:["Where will they eat lunch?","2人はどこでお昼を食べますか。"],
+    choices:[["At the noodle shop.","めんの店。"],["At home.","家。"],["At the Italian restaurant.","イタリア料理の店。"],["In the park.","公園。"]],
+    answer:1 },
+  { id:"s3-17", part:2,
+    lines:[["B","Did you finish the book I gave you, Ken?","私があげた本は読み終わった、ケン？"],
+           ["A","Not yet. I've read half of it.","まだだよ。半分読んだところ。"],
+           ["B","Do you like it?","気に入った？"],
+           ["A","Yes. The story is exciting.","うん。話がわくわくするんだ。"]],
+    q:["What does Ken think about the book?","ケンはその本をどう思っていますか。"],
+    choices:[["It is boring.","つまらない。"],["It is too long.","長すぎる。"],["It is difficult.","難しい。"],["It is exciting.","わくわくする。"]],
+    answer:4 },
+  { id:"s3-18", part:2,
+    lines:[["A","Mom, can you take me to the station?","お母さん、駅まで送ってくれる？"],
+           ["B","Sorry, I'm busy now. Can you walk?","ごめん、今いそがしいの。歩いて行ける？"],
+           ["A","It's too far. I'll ask Dad.","遠すぎるよ。お父さんに頼むよ。"],
+           ["B","He's in the garden.","お父さんは庭にいるわ。"]],
+    q:["Who will the boy ask?","男の子はだれに頼みますか。"],
+    choices:[["His mother.","母。"],["His father.","父。"],["His sister.","姉か妹。"],["His friend.","友だち。"]],
+    answer:2 },
+  { id:"s3-19", part:2,
+    lines:[["B","Welcome to City Library. How can I help you?","市立図書館へようこそ。ご用件は何ですか。"],
+           ["A","I'd like to make a library card.","図書館のカードを作りたいのですが。"],
+           ["B","Sure. Please write your name and address here.","わかりました。ここに名前と住所を書いてください。"],
+           ["A","OK.","わかりました。"]],
+    q:["What does the man want to do?","男の人は何をしたいのですか。"],
+    choices:[["Return a book.","本を返す。"],["Find a CD.","CDを探す。"],["Use a computer.","パソコンを使う。"],["Make a library card.","図書館のカードを作る。"]],
+    answer:4 },
+  { id:"s3-20", part:2,
+    lines:[["A","Your English is very good, Yumi.","英語がとても上手だね、ユミ。"],
+           ["B","Thanks. I lived in Canada for two years.","ありがとう。カナダに2年住んでいたの。"],
+           ["A","When did you come back to Japan?","いつ日本に帰ってきたの？"],
+           ["B","Last spring.","去年の春よ。"]],
+    q:["How long did Yumi live in Canada?","ユミはどのくらいカナダに住んでいましたか。"],
+    choices:[["For one year.","1年。"],["For two years.","2年。"],["For three years.","3年。"],["For five years.","5年。"]],
+    answer:2 },
+
+  { id:"s3-21", part:3, voice:"B",
+    lines:[["B","Mika got a letter from her friend in America.","ミカはアメリカの友だちから手紙をもらいました。"],
+           ["B","Her friend is going to visit Japan next summer.","友だちは来年の夏に日本に来ます。"],
+           ["B","Mika wants to take her to Kyoto.","ミカは友だちを京都に連れていきたいと思っています。"]],
+    q:["What does Mika want to do next summer?","ミカは来年の夏に何をしたいと思っていますか。"],
+    choices:[["Go to America.","アメリカに行く。"],["Write a letter.","手紙を書く。"],["Take her friend to Kyoto.","友だちを京都に連れていく。"],["Learn English.","英語を習う。"]],
+    answer:3 },
+  { id:"s3-22", part:3, voice:"A",
+    lines:[["A","Good morning, students.","生徒のみなさん、おはようございます。"],
+           ["A","Today's P.E. class will be in the gym because it's raining.","今日の体育の授業は、雨なので体育館で行います。"],
+           ["A","Please change your clothes and come to the gym by ten.","着がえて、10時までに体育館に来てください。"]],
+    q:["Why will the class be in the gym?","授業はなぜ体育館で行われるのですか。"],
+    choices:[["It is raining.","雨が降っているから。"],["It is too hot.","暑すぎるから。"],["The field is small.","運動場がせまいから。"],["The teacher is sick.","先生が病気だから。"]],
+    answer:1 },
+  { id:"s3-23", part:3, voice:"A",
+    lines:[["A","Last year, my father started running.","去年、父はランニングを始めました。"],
+           ["A","At first, he could only run for ten minutes. Now he runs for one hour every Saturday.","最初は10分しか走れませんでしたが、今は毎週土曜日に1時間走っています。"],
+           ["A","Next month, he will run in a race.","来月、レースに出ます。"]],
+    q:["What will the boy's father do next month?","男の子の父親は来月何をしますか。"],
+    choices:[["Start running.","ランニングを始める。"],["Run in a race.","レースに出る。"],["Buy new shoes.","新しいくつを買う。"],["Run for ten minutes.","10分走る。"]],
+    answer:2 },
+  { id:"s3-24", part:3, voice:"B",
+    lines:[["B","Lucy works at a flower shop.","ルーシーは花屋で働いています。"],
+           ["B","She usually works from Monday to Friday.","ふだんは月曜日から金曜日まで働いています。"],
+           ["B","But this week, she will also work on Saturday because the shop is very busy.","でも今週は店がとてもいそがしいので、土曜日も働きます。"]],
+    q:["Why will Lucy work on Saturday?","ルーシーはなぜ土曜日に働くのですか。"],
+    choices:[["She wants more money.","もっとお金がほしいから。"],["She is free on Friday.","金曜日がひまだから。"],["Her friend is sick.","友だちが病気だから。"],["The shop is very busy.","店がとてもいそがしいから。"]],
+    answer:4 },
+  { id:"s3-25", part:3, voice:"A",
+    lines:[["A","Thank you for shopping at Big Sun Supermarket.","ビッグサン・スーパーでお買い物いただき、ありがとうございます。"],
+           ["A","Today, eggs are only 150 yen.","本日、卵はたったの150円です。"],
+           ["A","We also have fresh fish from Hokkaido. Please come to the fish corner.","北海道の新鮮な魚もあります。魚売り場へどうぞ。"]],
+    q:["What is cheap today?","今日は何が安いですか。"],
+    choices:[["Fish.","魚。"],["Milk.","牛乳。"],["Eggs.","卵。"],["Bread.","パン。"]],
+    answer:3 },
+  { id:"s3-26", part:3, voice:"B",
+    lines:[["B","Aya has two cats. Their names are Momo and Sora.","アヤはねこを2ひき飼っています。名前はモモとソラです。"],
+           ["B","Momo likes to sleep on the sofa, and Sora likes to play with balls.","モモはソファで寝るのが好きで、ソラはボールで遊ぶのが好きです。"],
+           ["B","Aya takes pictures of them every day.","アヤは毎日2ひきの写真をとっています。"]],
+    q:["What does Sora like to do?","ソラは何をするのが好きですか。"],
+    choices:[["Sleep on the sofa.","ソファで寝る。"],["Eat fish.","魚を食べる。"],["Take pictures.","写真をとる。"],["Play with balls.","ボールで遊ぶ。"]],
+    answer:4 },
+  { id:"s3-27", part:3, voice:"A",
+    lines:[["A","Yesterday, I went to my friend's house to study for a test.","きのう、テスト勉強をしに友だちの家に行きました。"],
+           ["A","But we played video games for two hours.","でも、2時間ゲームをしてしまいました。"],
+           ["A","Today, I have to study very hard.","今日はとてもがんばって勉強しなければなりません。"]],
+    q:["What did the boy do at his friend's house?","男の子は友だちの家で何をしましたか。"],
+    choices:[["He studied for a test.","テスト勉強をした。"],["He played video games.","ゲームをした。"],["He watched TV.","テレビを見た。"],["He cooked dinner.","夕ごはんを作った。"]],
+    answer:2 },
+  { id:"s3-28", part:3, voice:"B",
+    lines:[["B","Ms. White is from England. She came to Japan last month.","ホワイト先生はイギリス出身で、先月日本に来ました。"],
+           ["B","She likes Japanese gardens very much.","日本の庭園がとても好きです。"],
+           ["B","This weekend, she will visit a famous garden with her students.","今週末、生徒たちと有名な庭園に行きます。"]],
+    q:["Who will Ms. White visit the garden with?","ホワイト先生はだれと庭園に行きますか。"],
+    choices:[["Her family.","家族。"],["Her friends.","友だち。"],["Her students.","生徒たち。"],["Her neighbors.","近所の人たち。"]],
+    answer:3 },
+  { id:"s3-29", part:3, voice:"A",
+    lines:[["A","Tom's grandmother lives in a small town.","トムのおばあさんは小さな町に住んでいます。"],
+           ["A","Tom visits her every winter.","トムは毎年冬におばあさんの家に行きます。"],
+           ["A","This year, he will help her make New Year's food.","今年は、おせち料理を作るのを手伝います。"]],
+    q:["What will Tom do this year?","トムは今年何をしますか。"],
+    choices:[["Help his grandmother make food.","おばあさんの料理を手伝う。"],["Buy a house.","家を買う。"],["Go skiing.","スキーに行く。"],["Move to a small town.","小さな町に引っこす。"]],
+    answer:1 },
+  { id:"s3-30", part:3, voice:"B",
+    lines:[["B","Hello, everyone. The school festival is next Friday.","みなさん、学校祭は次の金曜日です。"],
+           ["B","Our class will sell cookies.","私たちのクラスはクッキーを売ります。"],
+           ["B","Please bring some bags from home by Wednesday.","水曜日までに、家から袋を持ってきてください。"]],
+    q:["What should the students bring?","生徒は何を持ってくるべきですか。"],
+    choices:[["Cookies.","クッキー。"],["Some money.","お金。"],["Their pencils.","えんぴつ。"],["Some bags.","袋。"]],
+    answer:4 }
+  ]
+}
+];
+
+/* ===================================================================== */
+const STORE_KEY = "eiken3_listening_v1";
+const NUMWORDS = ["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three","twenty-four","twenty-five","twenty-six","twenty-seven","twenty-eight","twenty-nine","thirty"];
+const PART_INTRO = {
+  1:["第1部","絵を見ながら会話を聞いて、最後の言葉に合う返事を 1・2・3 から選びます。選択肢は紙に書いてありません。読まれるのは1回だけです。"],
+  2:["第2部","会話と質問を聞いて、答えを 1〜4 から選びます。会話と質問は2回読まれます。"],
+  3:["第3部","短い英文と質問を聞いて、答えを 1〜4 から選びます。英文と質問は2回読まれます。"]
+};
+
+function load(){
+  try{ const d = JSON.parse(localStorage.getItem(STORE_KEY)||"{}");
+    return { history:d.history||[], wrong:d.wrong||{}, settings:Object.assign({rate:0.9,wait:10,set:"s1"}, d.settings||{}),
+             rest:d.rest||{}, restInit:!!d.restInit, plan:Object.assign({done:0,log:{}}, d.plan||{}) };
+  }catch(e){ return {history:[],wrong:{},settings:{rate:0.9,wait:10,set:"s1"},rest:{},restInit:false,plan:{done:0,log:{}}}; }
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }catch(e){} }
+let DB = load();
+if(!DB.restInit){ // はじめはお正月（1/1〜1/3）を休みにしておく。画面で変えられる。
+  DB.rest = {"2027-01-01":true,"2027-01-02":true,"2027-01-03":true}; DB.restInit = true;
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }catch(e){}
+}
+
+const $ = id => document.getElementById(id);
+function show(id){ ["home","play","result"].forEach(s=>$(s).classList.toggle("hidden", s!==id)); window.scrollTo(0,0); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function currentSet(){ return SETS.find(s=>s.id===DB.settings.set) || SETS[0]; }
+function allItems(){ return SETS.flatMap(s=>s.items.map(it=>Object.assign({setTitle:s.title},it))); }
+
+/* ---------------- 音声 ---------------- */
+const synth = window.speechSynthesis;
+let VOICES = {A:null,B:null,N:null}, enVoices = [];
+const keep = [];
+function pickVoices(){
+  if(!synth) return;
+  const all = synth.getVoices();
+  enVoices = all.filter(v=>/^en([-_]|$)/i.test(v.lang));
+  const pref = enVoices.filter(v=>/en[-_](US|GB)/i.test(v.lang));
+  const pool = pref.length ? pref : enVoices;
+  const female = /female|samantha|zira|susan|karen|victoria|allison|ava|serena|kate|moira|tessa|fiona|aria|jenny|libby|sonia|hazel|catherine|google us english/i;
+  const male = /(^|[^e])male|daniel|alex|david|fred|tom|mark|guy|ryan|george|arthur|oliver|aaron|rishi|james/i;
+  const f = pool.filter(v=>female.test(v.name) && !/\bmale\b/i.test(v.name.replace(/female/i,"")));
+  const m = pool.filter(v=>male.test(v.name) && !/female/i.test(v.name));
+  VOICES.B = f[0] || pool[0] || null;
+  VOICES.A = m[0] || pool.find(v=>v!==VOICES.B) || VOICES.B;
+  VOICES.N = pool.find(v=>v!==VOICES.A && v!==VOICES.B) || f[1] || m[1] || VOICES.B;
+  updateVoiceUi();
+}
+function pitchFor(who){
+  // 声が同じになるときは高さで分ける
+  if(who==="A") return (VOICES.A===VOICES.B) ? 0.8 : 1.0;
+  if(who==="B") return (VOICES.A===VOICES.B) ? 1.25 : 1.05;
+  return (VOICES.N===VOICES.A || VOICES.N===VOICES.B) ? 1.0 : 1.0;
+}
+let voiceChecked = false;
+function updateVoiceUi(){
+  const info = $("voiceInfo");
+  if(!synth){ info.textContent = ""; showVoiceWarn(true); return; }
+  if(enVoices.length){
+    info.textContent = "使う声：男の人「"+(VOICES.A?VOICES.A.name:"-")+"」、女の人「"+(VOICES.B?VOICES.B.name:"-")+"」";
+    $("voiceWarn").classList.add("hidden");
+  } else if(voiceChecked){
+    info.textContent = "";
+    showVoiceWarn(false);
+  }
+}
+function showVoiceWarn(noApi){
+  const w = $("voiceWarn");
+  w.innerHTML =
+   "<h3>英語の声が見つかりません</h3>"+
+   (noApi ? "<p>このブラウザは読み上げに対応していないようです。パソコンやChromebookの<b>Chrome</b>で開いてください。</p>" :
+   "<p>この機械に英語の読み上げの声が入っていないかもしれません。次のどれかを試してから、このページを開き直してください。</p>")+
+   "<ol>"+
+   "<li><b>Chromebook・パソコン：</b>ブラウザは<b>Chrome</b>を使ってください。インターネットにつながっていると英語の声が使えます。</li>"+
+   "<li><b>iPhone・iPad：</b>「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「英語」から声を1つダウンロード。音量とマナーモードも確かめてください。</li>"+
+   "<li><b>Androidのスマホ：</b>「設定」で「テキスト読み上げ」をさがし、「Google 音声サービス」の英語の音声データを入れてください。</li>"+
+   "</ol>"+
+   "<p>それでもだめなときは、家の人に相談してください。</p>";
+  w.classList.remove("hidden");
+}
+if(synth){
+  pickVoices();
+  synth.onvoiceschanged = pickVoices;
+  setTimeout(()=>{ voiceChecked = true; pickVoices(); }, 2500);
+} else { voiceChecked = true; updateVoiceUi(); }
+
+let runToken = 0;
+class Stop extends Error{}
+function check(tok){ if(tok!==runToken) throw new Stop(); }
+function sleep(ms, tok){ return new Promise((res,rej)=>setTimeout(()=>{ tok!==runToken ? rej(new Stop()) : res(); }, ms)); }
+function speak(text, who, tok){
+  return new Promise((res,rej)=>{
+    if(tok!==runToken) return rej(new Stop());
+    if(!synth) return res();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = VOICES[who] || VOICES.B;
+    if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = "en-US"; }
+    u.rate = DB.settings.rate; u.pitch = pitchFor(who);
+    keep.push(u); if(keep.length>40) keep.shift();
+    let done=false;
+    const fin=()=>{ if(done) return; done=true; clearTimeout(t); tok!==runToken ? rej(new Stop()) : res(); };
+    u.onend = fin; u.onerror = fin;
+    const words = text.split(/\s+/).length;
+    const t = setTimeout(fin, (words*650/DB.settings.rate)+4000);
+    synth.speak(u);
+  });
+}
+function stopAll(){ runToken++; if(synth) synth.cancel(); clearInterval(timerId); }
+function unlockAudio(){ // iPhoneなどで最初の読み上げを許してもらうため
+  if(!synth) return;
+  try{ const u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); }catch(e){}
+}
+
+async function readItem(it, tok){
+  const n = itemNo(it);
+  await speak("Number " + NUMWORDS[n] + ".", "N", tok);
+  await sleep(500, tok);
+  if(it.part===1){
+    for(const [who,en] of it.lines){ await speak(en, who, tok); await sleep(350, tok); }
+    await sleep(500, tok);
+    const names=["One","Two","Three"];
+    for(let i=0;i<it.choices.length;i++){ await speak(names[i]+". "+it.choices[i][0], it.responder, tok); await sleep(500, tok); }
+  } else {
+    for(let r=0;r<2;r++){
+      for(const [who,en] of it.lines){ await speak(en, who, tok); await sleep(it.part===2?350:450, tok); }
+      await sleep(400, tok);
+      await speak("Question. " + it.q[0], "N", tok);
+      if(r===0){ await sleep(1800, tok); }
+    }
+  }
+}
+function itemNo(it){ return parseInt(it.id.split("-").pop(),10); }
+
+/* ---------------- 進め方 ---------------- */
+let S = null;   // 今の練習
+let timerId = null;
+
+function startRun(kind, setId){
+  unlockAudio();
+  let items, label, perItem;
+  const set = setId ? (SETS.find(s=>s.id===setId)||currentSet()) : currentSet();
+  const planKind = kind==="wrong" ? "wrong" : set.id + ":" + kind;
+  if(kind==="all"){ items = set.items.slice(); label = set.title+" 30問通し"; perItem=false; }
+  else if(kind==="wrong"){
+    const map = Object.fromEntries(allItems().map(i=>[i.id,i]));
+    items = Object.keys(DB.wrong).map(id=>map[id]).filter(Boolean).sort((a,b)=>a.id<b.id?-1:1);
+    if(!items.length){
+      if(TASKS[DB.plan.done]==="wrong"){ alert("まちがえた問題はありません！この練習はできたことにします。"); markPlanDone(); renderHome(); }
+      else alert("まちがえた問題はありません。");
+      return;
+    }
+    label = "まちがえた問題"; perItem = true;
+  } else {
+    const p = +kind.slice(1);
+    items = set.items.filter(i=>i.part===p); label = set.title+" 第"+p+"部"; perItem = true;
+  }
+  S = { items, idx:0, label, perItem, planKind, answers:[], picked:null, locked:false, lastPart:0 };
+  show("play");
+  nextItem();
+}
+
+function nextItem(){
+  stopAll();
+  $("feedback").classList.add("hidden");
+  if(S.idx >= S.items.length){ finishRun(); return; }
+  const it = S.items[S.idx];
+  if(it.part !== S.lastPart){
+    S.lastPart = it.part;
+    $("partTag").textContent = PART_INTRO[it.part][0];
+    $("qbox").classList.add("hidden");
+    $("introTitle").textContent = PART_INTRO[it.part][0];
+    $("introText").textContent = PART_INTRO[it.part][1];
+    $("intro").classList.remove("hidden");
+    $("btnIntroGo").focus();
+    return;
+  }
+  playCurrent();
+}
+
+function renderChoices(it){
+  const box = $("choices");
+  box.innerHTML = "";
+  if(it.part===1){
+    box.className = "threebtn";
+    for(let i=1;i<=3;i++){
+      const b = document.createElement("button");
+      b.className = "choice"; b.dataset.n = i; b.innerHTML = "<span class='n'>"+i+"</span>"+i;
+      b.onclick = ()=>pick(i); box.appendChild(b);
+    }
+  } else {
+    box.className = "choices four";
+    it.choices.forEach((c,i)=>{
+      const b = document.createElement("button");
+      b.className = "choice"; b.dataset.n = i+1;
+      b.innerHTML = "<span class='n'>"+(i+1)+"</span><span>"+esc(c[0])+"</span>";
+      b.onclick = ()=>pick(i+1); box.appendChild(b);
+    });
+  }
+}
+
+async function playCurrent(){
+  stopAll();
+  const tok = runToken;
+  const it = S.items[S.idx];
+  $("intro").classList.add("hidden");
+  $("feedback").classList.add("hidden");
+  $("qbox").classList.remove("hidden");
+  $("partTag").textContent = PART_INTRO[it.part][0] + "　" + (S.idx+1) + " / " + S.items.length;
+  $("qno").textContent = "No. " + itemNo(it);
+  const pic = $("pic");
+  if(it.part===1){ pic.textContent = it.pic; pic.classList.remove("hidden"); } else pic.classList.add("hidden");
+  $("keyHint").innerHTML = it.part===1 ? "キーボードの <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> でも答えられます。" : "キーボードの <kbd>1</kbd>〜<kbd>4</kbd> でも答えられます。";
+  S.picked = null; S.locked = false;
+  renderChoices(it);
+  $("barIn").style.width = "0%";
+  $("state").textContent = "🔊 よく聞いてください…";
+  try{
+    await sleep(600, tok);
+    await readItem(it, tok);
+    await countdown(tok);
+    if(!S.locked) lockAnswer();
+  }catch(e){ if(!(e instanceof Stop)) console.error(e); }
+}
+
+function countdown(tok){
+  return new Promise((res,rej)=>{
+    const total = DB.settings.wait*1000, t0 = Date.now();
+    $("state").textContent = "✏️ 答えを選んでください";
+    clearInterval(timerId);
+    timerId = setInterval(()=>{
+      if(tok!==runToken){ clearInterval(timerId); return rej(new Stop()); }
+      const el = Date.now()-t0;
+      $("barIn").style.width = Math.min(100, el/total*100) + "%";
+      const left = Math.ceil((total-el)/1000);
+      $("state").textContent = "✏️ 答えを選んでください（のこり " + Math.max(0,left) + " 秒）";
+      if(el>=total){ clearInterval(timerId); res(); }
+    }, 200);
+  });
+}
+
+function pick(n){
+  if(!S || S.locked) return;
+  const it = S.items[S.idx];
+  if(n<1 || n>(it.part===1?3:4)) return;
+  S.picked = n;
+  document.querySelectorAll("#choices .choice").forEach(b=>b.classList.toggle("sel", +b.dataset.n===n));
+  if(S.perItem){ stopAll(); lockAnswer(); }
+  // 通しのときは本番と同じく時間まで待つ（答えは変えられる）
+}
+
+function lockAnswer(){
+  stopAll();
+  S.locked = true;
+  const it = S.items[S.idx];
+  const ok = S.picked === it.answer;
+  S.answers.push({ id:it.id, part:it.part, picked:S.picked, ok });
+  if(ok) delete DB.wrong[it.id]; else DB.wrong[it.id] = true;
+  save();
+  if(S.perItem){ showFeedback(it, S.picked); }
+  else { S.idx++; setTimeout(nextItem, 700); }
+}
+
+function scriptHtml(it, withChoices){
+  const label = {A:"男",B:"女",N:""};
+  let h = "<div class='script'>";
+  for(const [who,en,ja] of it.lines){
+    h += "<p><span class='who'>"+(it.part===3?"":label[who])+"</span>"+esc(en)+"<br><span class='ja'>"+esc(ja)+"</span></p>";
+  }
+  if(it.q) h += "<p><b>Question:</b> "+esc(it.q[0])+"<br><span class='ja'>"+esc(it.q[1])+"</span></p>";
+  if(withChoices){
+    h += "<hr style='border:0;border-top:1px solid var(--line)'>";
+    it.choices.forEach((c,i)=>{
+      const mark = (i+1)===it.answer ? " ✅" : "";
+      h += "<p>"+(i+1)+". "+esc(c[0])+mark+"<br><span class='ja'>"+esc(c[1])+"</span></p>";
+    });
+  }
+  return h + "</div>";
+}
+
+function showFeedback(it, picked){
+  const ok = picked===it.answer;
+  document.querySelectorAll("#choices .choice").forEach(b=>{
+    const n = +b.dataset.n;
+    if(n===it.answer) b.classList.add("right");
+    else if(n===picked) b.classList.add("wrong");
+  });
+  $("state").textContent = "";
+  $("fbMark").innerHTML = ok ? "<span class='ok'>⭕ 正解！</span>" : "<span class='ng'>❌ ざんねん</span>";
+  $("fbAnswer").textContent = "正解は " + it.answer + (picked ? "　／　あなたの答えは " + picked : "　／　時間切れ");
+  $("fbScript").innerHTML = scriptHtml(it, true);
+  $("btnNext").textContent = (S.idx+1>=S.items.length) ? "結果を見る ▶" : "次へ ▶";
+  $("feedback").classList.remove("hidden");
+  $("feedback").scrollIntoView({behavior:"smooth", block:"start"});
+  $("btnNext").focus();
+}
+
+async function replay(it){
+  stopAll(); unlockAudio();
+  const tok = runToken;
+  try{ await readItem(it, tok); }catch(e){}
+}
+
+function finishRun(){
+  stopAll();
+  const a = S.answers, total = a.length, correct = a.filter(x=>x.ok).length;
+  const byPart = {};
+  a.forEach(x=>{ byPart[x.part] = byPart[x.part] || [0,0]; byPart[x.part][1]++; if(x.ok) byPart[x.part][0]++; });
+  DB.history.unshift({ at:new Date().toISOString(), label:S.label, correct, total, byPart });
+  DB.history = DB.history.slice(0,50);
+  if(S.planKind && TASKS[DB.plan.done]===S.planKind) markPlanDone(); else save();
+
+  $("resScore").innerHTML = correct + " / " + total + " 問 正解";
+  $("resParts").innerHTML = Object.keys(byPart).sort().map(p=>"第"+p+"部：" + byPart[p][0] + " / " + byPart[p][1]).join("　");
+  const map = Object.fromEntries(S.items.map(i=>[i.id,i]));
+  const list = $("resList"); list.innerHTML = "";
+  a.forEach(x=>{
+    const it = map[x.id];
+    const div = document.createElement("div"); div.className = "list-item";
+    const head = document.createElement("button");
+    head.innerHTML = "<span class='mark "+(x.ok?"ok":"ng")+"'>"+(x.ok?"⭕":"❌")+"</span><span>No. "+itemNo(it)+"（第"+it.part+"部）　正解 "+it.answer+" ／ あなた "+(x.picked||"なし")+"</span>";
+    const det = document.createElement("div"); det.className = "detail hidden";
+    det.innerHTML = scriptHtml(it, true);
+    const rb = document.createElement("button"); rb.textContent = "🔊 もう一度聞く"; rb.onclick = ()=>replay(it);
+    det.appendChild(rb);
+    head.onclick = ()=>det.classList.toggle("hidden");
+    div.appendChild(head); div.appendChild(det); list.appendChild(div);
+  });
+  $("btnResWrong").disabled = !Object.keys(DB.wrong).length;
+  show("result");
+}
+
+/* ---------------- 1月24日までの計画 ---------------- */
+const EXAM = "2027-01-24";
+const PLAN_START = "2026-12-29";
+// やる順番。前半は部ごと、後半は本番と同じ通しとまちがい直し。
+const TASKS = [
+  "s1:p1","s1:p2","s1:p3","s2:p1","s2:p2","s2:p3","s3:p1","s3:p2","s3:p3",
+  "s1:all","wrong","s2:all","wrong","s3:all","wrong",
+  "s1:all","wrong","s2:all","wrong","s3:all","wrong"
+];
+const WD = ["日","月","火","水","木","金","土"];
+function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function parseYmd(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
+function addDays(s,n){ const d=parseYmd(s); d.setDate(d.getDate()+n); return ymd(d); }
+function dayLabel(s){ const d=parseYmd(s); return (d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+"）"; }
+function taskLabel(t){
+  if(t==="wrong") return "まちがえた問題をやり直す";
+  if(t==="free") return "おさらい（好きな部を1つ、または休み）";
+  const [sid,k] = t.split(":"); const st = SETS.find(x=>x.id===sid);
+  return (st?st.title:sid) + " " + (k==="all" ? "30問通し（本番と同じ）" : "第"+k.slice(1)+"部（10問）");
+}
+function markPlanDone(){
+  const today = ymd(new Date());
+  DB.plan.done = Math.min(TASKS.length, DB.plan.done+1);
+  DB.plan.log[today] = (DB.plan.log[today]||0) + 1;
+  save();
+}
+function buildPlan(){
+  const today = ymd(new Date());
+  const start = today < PLAN_START ? PLAN_START : today;
+  const lastPractice = addDays(EXAM,-2);
+  const doneToday = (start===today) ? (DB.plan.log[today]||0) : 0;
+  const base = Math.max(0, DB.plan.done - doneToday);
+  const remaining = TASKS.slice(base).map((t,i)=>({t, gi:base+i}));
+  const all = [];
+  for(let d=start; d<=EXAM; d=addDays(d,1)) all.push(d);
+  const practiceDays = all.filter(d=> d<=lastPractice && (!DB.rest[d] || (d===today && doneToday>0)));
+  const assign = {};
+  const n = remaining.length, k = practiceDays.length;
+  if(k){
+    if(n<=k){
+      practiceDays.forEach((d,i)=>{ assign[d] = i<n ? [remaining[i]] : [{t:"free",gi:null}]; });
+    } else {
+      const per = Math.floor(n/k), extra = n%k; let p = 0;
+      practiceDays.forEach((d,i)=>{ const c = per + (i<extra?1:0); assign[d] = remaining.slice(p,p+c); p += c; });
+    }
+  }
+  return all.map(d=>({
+    date:d,
+    kind: d===EXAM ? "exam" : d===addDays(EXAM,-1) ? "eve" : (DB.rest[d] && !(d===today && doneToday>0)) ? "rest" : "practice",
+    tasks: assign[d] || []
+  }));
+}
+function renderPlan(){
+  const today = ymd(new Date());
+  const left = Math.round((parseYmd(EXAM)-parseYmd(today))/86400000);
+  const box = $("todayBox"), list = $("planList");
+  if(left < 0){
+    $("planTitle").textContent = "本番おつかれさまでした！";
+    box.innerHTML = "<div class='hint'>練習はこのあとも好きなだけ使えます。</div>";
+    list.innerHTML = ""; return;
+  }
+  $("planTitle").innerHTML = left===0 ? "今日が本番の日です！" : "1月24日の本番まで あと <b>"+left+"</b> 日";
+  const plan = buildPlan();
+  const next = TASKS[DB.plan.done] || null;
+  const todayRow = plan.find(r=>r.date===today);
+
+  // 今日の練習
+  let h = "";
+  if(left===0){
+    h = "<p>深呼吸して、いつもどおりに。第1部は1回しか読まれないので、絵をよく見ながら聞こう。がんばって！</p>";
+  } else if(left===1){
+    h = "<p><b>今日は前の日。</b>軽く確かめるだけにして、早めに寝よう。</p>"+
+        "<button class='big primary' id='todayGo' data-k='p1' data-s='s1'>第1回 第1部をもう一度聞く（10問）<small>1回しか読まれない第1部に耳を慣らす</small></button>";
+  } else if(!todayRow || todayRow.kind==="rest"){
+    h = "<p>今日は<b>休みの日</b>です。ゆっくりしてね。</p>"+
+        "<button id='todayUnrest'>やっぱり今日も練習する</button>";
+  } else {
+    h = "<div style='font-weight:bold'>今日の練習</div>";
+    let shownStart = false;
+    todayRow.tasks.forEach(x=>{
+      const done = x.gi!==null && x.gi < DB.plan.done;
+      h += "<div class='todo'><span class='chk'>"+(done?"✅":"⬜")+"</span><span class='lb'>"+esc(taskLabel(x.t))+"</span></div>";
+      if(!done && !shownStart && x.gi!==null && x.gi===DB.plan.done){
+        shownStart = true;
+        const [sid,k] = x.t==="wrong" ? [null,"wrong"] : x.t.split(":");
+        h += "<button class='big primary' id='todayGo' data-k='"+k+"' data-s='"+(sid||"")+"'>▶ 今日の練習をはじめる<small>"+esc(taskLabel(x.t))+"</small></button>"+
+             "<div class='hint'>ほかの方法でやった日は <button id='todayMark' style='padding:4px 10px;font-size:.85rem'>できたことにする</button></div>";
+      }
+    });
+    const allDone = todayRow.tasks.every(x=>x.gi===null || x.gi < DB.plan.done);
+    if(allDone){
+      h += "<p class='ok' style='font-weight:bold'>今日の分はおわり！よくがんばりました。</p>";
+      if(next) h += "<button id='todayMore' data-t='"+next+"'>よゆうがあれば次の練習も先にやる（"+esc(taskLabel(next))+"）</button>";
+    }
+  }
+  box.innerHTML = h;
+  const go = $("todayGo"); if(go) go.onclick = ()=>startRun(go.dataset.k, go.dataset.s||null);
+  const mk = $("todayMark"); if(mk) mk.onclick = ()=>{ markPlanDone(); renderHome(); };
+  const ur = $("todayUnrest"); if(ur) ur.onclick = ()=>{ delete DB.rest[today]; save(); renderHome(); };
+  const more = $("todayMore"); if(more) more.onclick = ()=>{ const t = more.dataset.t; if(t==="wrong") startRun("wrong"); else { const [sid,k]=t.split(":"); startRun(k,sid); } };
+
+  // 計画の一覧
+  let L = "";
+  const practiceCount = plan.filter(r=>r.kind==="practice").length;
+  if(!practiceCount && left>1) L += "<div class='warn' style='margin:8px 0'>練習する日がありません。休みを少しへらしてください。</div>";
+  else if(plan.some(r=>r.tasks.length>1)) L += "<div class='hint' style='margin:4px 0'>休みが多いので、1日に2つ以上の日があります。</div>";
+  plan.forEach(r=>{
+    const wd = parseYmd(r.date).getDay();
+    const cls = ["plan-row", r.kind==="rest"?"rest":"", r.date===today?"today":"", wd===0?"sun":wd===6?"sat":""].join(" ");
+    let t = "", b = "";
+    if(r.kind==="exam") t = "<b>本番</b>";
+    else if(r.kind==="eve") t = "前の日：軽く確かめて早く寝る";
+    else if(r.kind==="rest"){ t = "休み"; b = "<button data-unrest='"+r.date+"'>練習の日にする</button>"; }
+    else {
+      t = r.tasks.map(x=>((x.gi!==null && x.gi<DB.plan.done)?"✅ ":"")+esc(taskLabel(x.t))).join("<br>") || "—";
+      const lockedToday = r.date===today && (DB.plan.log[today]||0)>0;
+      if(!lockedToday) b = "<button data-rest='"+r.date+"'>休みにする</button>";
+    }
+    L += "<div class='"+cls+"'><span class='d'>"+dayLabel(r.date)+(r.date===today?"<br><small>今日</small>":"")+"</span><span class='t'>"+t+"</span><span class='b'>"+b+"</span></div>";
+  });
+  L += "<div class='hint' style='margin-top:8px'>計画の練習 "+DB.plan.done+" / "+TASKS.length+" おわり</div>";
+  list.innerHTML = L;
+  list.querySelectorAll("[data-rest]").forEach(x=>x.onclick=()=>{ DB.rest[x.dataset.rest]=true; save(); renderPlan(); });
+  list.querySelectorAll("[data-unrest]").forEach(x=>x.onclick=()=>{ delete DB.rest[x.dataset.unrest]; save(); renderPlan(); });
+}
+
+/* ---------------- ホーム ---------------- */
+function renderHome(){
+  renderPlan();
+  const sel = $("setSel");
+  sel.innerHTML = SETS.map(s=>"<option value='"+s.id+"'>"+esc(s.title)+"</option>").join("");
+  sel.value = currentSet().id;
+  document.querySelectorAll("#segRate button").forEach(b=>b.classList.toggle("on", +b.dataset.v===DB.settings.rate));
+  document.querySelectorAll("#segWait button").forEach(b=>b.classList.toggle("on", +b.dataset.v===DB.settings.wait));
+  const wn = Object.keys(DB.wrong).length;
+  $("wrongCount").textContent = wn ? wn + "問あります。1問ずつ答え合わせ。" : "いまはありません。";
+  $("btnWrong").disabled = !wn;
+  const hb = $("historyBox");
+  if(!DB.history.length){ hb.textContent = "まだ記録はありません。"; }
+  else{
+    let h = "<table><tr><th>日時</th><th>練習</th><th>正解</th></tr>";
+    DB.history.slice(0,15).forEach(r=>{
+      const d = new Date(r.at);
+      const ds = (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+      h += "<tr><td>"+ds+"</td><td>"+esc(r.label)+"</td><td>"+r.correct+" / "+r.total+"</td></tr>";
+    });
+    hb.innerHTML = h + "</table>";
+  }
+}
+
+document.querySelectorAll("[data-start]").forEach(b=>b.addEventListener("click", ()=>startRun(b.dataset.start)));
+$("setSel").onchange = e=>{ DB.settings.set = e.target.value; save(); };
+document.querySelectorAll("#segRate button").forEach(b=>b.onclick=()=>{ DB.settings.rate=+b.dataset.v; save(); renderHome(); });
+document.querySelectorAll("#segWait button").forEach(b=>b.onclick=()=>{ DB.settings.wait=+b.dataset.v; save(); renderHome(); });
+$("btnTest").onclick = async ()=>{
+  stopAll(); unlockAudio(); pickVoices();
+  voiceChecked = true;
+  if(!synth || !enVoices.length){ showVoiceWarn(!synth); }
+  const tok = runToken;
+  try{
+    await speak("Hello! Let's practice listening.", "A", tok);
+    await sleep(300, tok);
+    await speak("Good luck on your test!", "B", tok);
+  }catch(e){}
+};
+$("btnClear").onclick = ()=>{
+  if(confirm("これまでの記録、まちがえた問題、計画の進み具合を消します（休みの日はそのまま）。よいですか？")){
+    DB.history = []; DB.wrong = {}; DB.plan = {done:0,log:{}}; save(); renderHome();
+  }
+};
+$("btnQuit").onclick = ()=>{
+  if(confirm("練習をやめて、はじめの画面にもどりますか？（この回の記録は残りません）")){ stopAll(); S=null; renderHome(); show("home"); }
+};
+$("btnIntroGo").onclick = ()=>{ unlockAudio(); playCurrent(); };
+$("btnNext").onclick = ()=>{ S.idx++; nextItem(); };
+$("btnReplay").onclick = ()=>replay(S.items[S.idx]);
+$("btnResHome").onclick = ()=>{ renderHome(); show("home"); };
+$("btnResWrong").onclick = ()=>startRun("wrong");
+
+document.addEventListener("keydown", e=>{
+  if(!S || $("play").classList.contains("hidden")) return;
+  if(e.key>="1" && e.key<="4" && !$("qbox").classList.contains("hidden") && !S.locked){ pick(+e.key); e.preventDefault(); }
+  else if(e.key==="Enter"){
+    if(!$("intro").classList.contains("hidden")){ $("btnIntroGo").click(); e.preventDefault(); }
+    else if(!$("feedback").classList.contains("hidden")){ $("btnNext").click(); e.preventDefault(); }
+  }
+});
+
+renderHome();
+</script>
+</body>
+</html>
